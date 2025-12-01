@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crear Proveedor</title>
+  <style>
+    :root {
+      --bg: #eef2ff;          /* fondo claro */
+      --card: #ffffff;        /* tarjeta blanca */
+      --primary: #4f46e5;     /* azul-violeta */
+      --primary-dark: #4338ca;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+      --success: #22c55e;
+      --error: #ef4444;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary-dark);
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .mensaje-exito {
+      background: var(--success);
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 15px;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .error {
+      border-color: var(--error);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registrar Proveedor</h1>
+    <form id="formProveedor">
+      <div>
+        <label for="nombre">Nombre del proveedor *</label>
+        <input type="text" id="nombre" name="nombre" required placeholder="Ej. Panadería El Sol">
+      </div>
+      <div>
+        <label for="nit">NIT *</label>
+        <input type="text" id="nit" name="nit" required placeholder="Ej. 900123456-7">
+      </div>
+      <div>
+        <label for="telefono">Teléfono *</label>
+        <input type="tel" id="telefono" name="telefono" required placeholder="Ej. +57 311 555 7890">
+      </div>
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="Ej. contacto@proveedor.com">
+      </div>
+      <div>
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" name="direccion" placeholder="Ej. Calle 12 #34-56, Valledupar">
+      </div>
+      <div>
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria">
+          <option value="">Seleccione...</option>
+          <option value="ingredientes">Ingredientes</option>
+          <option value="empaques">Empaques</option>
+          <option value="servicios">Servicios</option>
+          <option value="otros">Otros</option>
+        </select>
+      </div>
+      <div>
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" placeholder="Condiciones o notas adicionales"></textarea>
+      </div>
+      <button type="submit">Crear proveedor</button>
+    </form>
+
+    <div class="mensaje-exito" id="mensajeExito">
+      ✅ ¡Se creó el proveedor con éxito!
+    </div>
+  </div>
+
+  <script>
+    // Capturar el formulario
+    const form = document.getElementById('formProveedor');
+    const mensaje = document.getElementById('mensajeExito');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Evita recargar la página
+
+      // Validar campos requeridos
+      const campos = ['nombre', 'nit', 'telefono'];
+      let valido = true;
+
+      campos.forEach(id => {
+        const campo = document.getElementById(id);
+        if (!campo.value.trim()) {
+          campo.classList.add('error');
+          valido = false;
+        } else {
+          campo.classList.remove('error');
+        }
+      });
+
+      if (valido) {
+        // Mostrar mensaje de éxito
+        mensaje.style.display = 'block';
+
+        // Limpiar formulario
+        form.reset();
+
+        // Ocultar mensaje después de unos segundos
+        setTimeout(() => {
+          mensaje.style.display = 'none';
+        }, 4000);
+      }
+    });
+  </script>
+</body>
+</html>
